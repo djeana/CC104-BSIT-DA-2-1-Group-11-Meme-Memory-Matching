@@ -114,4 +114,64 @@ p {
     left: 20px;
 }
 
+/*difficult bg*/
+ 
+body.difficulty-bg {
+    background-image: url("diffbg.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+body.game-bg {
+    background-image: none;
+    background-color: white;
+    position: relative;
+}
+
+body.easy-bg::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("easy-bg.jpg");
+    background-size: 500px;
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    opacity: 0.8;
+    z-index: -1;
+}
+
+body.medium-bg::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("medium-bg.jpg");
+    background-size: 500px;
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    opacity: 0.8;
+    z-index: -1;
+}
+
+body.hard-bg::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("hard-bg.jpg");
+    background-size: 500px;
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    opacity: 0.8;
+    z-index: -1;
+}
+
 
