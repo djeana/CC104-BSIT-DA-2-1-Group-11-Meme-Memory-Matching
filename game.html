@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
 <head>
     <meta charset="UTF-8">
-    <title>Meme Matching Game</title>
+    <title>Meme Matching Cards Game</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="game-bg">
@@ -10,6 +13,13 @@
     <button class="back-btn" onclick="window.location.href='difficultymenu.html'">&#9664; Back</button>
     <div id="grid" class="grid"></div>
 
+    <div id="timer" class="timer"></div>
+    <video id="loseraward" src="l.mp4" alt="Loser" class="loser-img">🤡YOU LOSE!🤡</video>
+    <div id="loserawardtxt" class="loserawardtxt">🤡YOU LOSE!🤡</div>
+    <video id="winneraward" src="w.mp4" alt="Winner" class="winner-img">👑YOU WON!👑</video>
+    <div id="winnerawardtxt" class="winnerawardtxt">👑YOU WON!👑</div>
+
     <script src="match.js"></script>
+
 </body>
 </html>

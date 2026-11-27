@@ -65,6 +65,8 @@ function flipCard() {
         return;
     }
 
+    if (!timer) startTimer();
+
     this.classList.add('flipped');
     flippedCards.push(this);
 
@@ -83,10 +85,14 @@ function checkForMatch() {
         flippedCards = [];
 
         if (document.querySelectorAll('.matched').length === cards.length) {
+            clearInterval(timer);
             setTimeout(() => {
-                alert('You won!');
-                window.location.href = 'difficulty.html';
-            }, 500);
+                document.getElementById('winnerawardtxt').style.display = 'block';
+                const vid = document.getElementById('winneraward');
+                vid.style.display = 'block';
+                vid.play();
+                vid.onended = () => { window.location.href = 'difficultymenu.html'; };
+                }, 300);
         }
     } else {
         lockBoard = true;
@@ -95,8 +101,43 @@ function checkForMatch() {
             card2.classList.remove('flipped');
             flippedCards = [];
             lockBoard = false;
-        }, 800);
+        }, 600);
     }
 }
 
+let timer;
+let timerleft;
+
+    if (difficulty === 'easy') {
+        timerleft = 50;
+    } else if (difficulty === 'medium') {
+        timerleft = 40;
+    } else {
+        timerleft = 30;
+    };
+
+    document.getElementById('timer').textContent = `Time: ${timerleft}s`;
+function startTimer() {
+    
+    timer = setInterval(() => {
+        timerleft--;
+
+        const timerElement = document.getElementById('timer');
+        timerElement.textContent = `Time: ${timerleft}s`;
+        timerElement.style.display = 'block';
+
+        if (timerleft <= 0) {
+        clearInterval(timer);
+        setTimeout(() => {
+            const vid = document.getElementById('loseraward');
+            document.getElementById('loserawardtxt').style.display = 'block';
+            vid.style.display = 'block';
+            vid.play();
+            vid.onended = () => { window.location.href = 'difficultymenu.html'; };
+            }, 400);
+    }
+    }, 1000);
+}
+
 createBoard();
+

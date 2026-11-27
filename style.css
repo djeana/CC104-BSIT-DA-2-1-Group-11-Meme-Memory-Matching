@@ -38,7 +38,7 @@ h2 {
 }
 
 button {
-    background-color: transparent;
+    background-color: black;
     border: none;
     cursor: pointer;
     margin-bottom: 10px;
@@ -78,10 +78,8 @@ p {
 }
 
 .difficulty-h1 {
-    font-family: 'honk', cursive;
-    font-size: 130px;    
-    color: #be0f0f;
-    -webkit-text-stroke: 3px rgb(143, 12, 12);
+    font-family: 'Honk', sans-serif;
+    font-size: 130px;   
     margin-bottom: 20px;
 }
 
@@ -96,6 +94,7 @@ p {
     border: 3px solid rgb(0, 0, 0);
     border-radius: 10px;
     cursor: pointer;
+    user-select: none;
     
 }
 .back-btn {
@@ -112,15 +111,19 @@ p {
     position: absolute;
     top: 20px;
     left: 20px;
+    user-select: none;
 }
 
 /*difficult bg*/
  
 body.difficulty-bg {
     background-image: url("diffbg.jpg");
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 body.game-bg {
@@ -191,6 +194,7 @@ body.hard-bg::before {
     transform-style: preserve-3d;
     transition: transform 0.5s;
     cursor: pointer;
+    user-select: none;
 }
 
 .card.flipped {
@@ -233,6 +237,82 @@ body.hard-bg::before {
     object-fit: cover;
 }
 
+/* Timer CSS */
 
+.timer {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: rgb(0, 0, 0);
+    padding: 6px 18px;
+    background-color: #ffe659;
+    border: 3px solid rgb(0, 0, 0);
+    border-radius: 8px;
+    user-select: none;
+    min-width: 171px;
+    min-height: 52px;
+    text-align: center;
+}
+ 
+/* Winner and Loser Award CSS */
 
+#loseraward {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 560px;
+    z-index: 1000;
+    border: 5px solid rgb(0, 0, 0);
+    font-size: larger;
+    font-weight: bold;
+    font-family: 'Fredoka', sans-serif;
+}
 
+#winneraward {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 750px;
+    z-index: 1000;
+    border: 5px solid rgb(0, 0, 0);
+    font-size: larger;
+    font-weight: bold;
+    font-family: 'Fredoka', sans-serif;
+}
+
+.loserawardtxt{
+    display: none;
+    z-index: 1001;
+    font-family: 'Luckiest Guy', cursive;
+    font-weight: 700;
+    font-size: 50px;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    top: 90%;
+    left: 50%;     
+    color: rgb(255, 255, 255);
+    -webkit-text-stroke: 1px rgb(89, 0, 0);
+    user-select: none;
+}
+
+.winnerawardtxt{
+    display: none;
+    z-index: 1001;
+    font-family: 'Luckiest Guy', cursive;
+    font-weight: 700;
+    font-size: 50px;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    top: 90%;
+    left: 50%;     
+    color: rgb(255, 255, 255);
+    -webkit-text-stroke: 1px #FFD700;
+    user-select: none;
+}
