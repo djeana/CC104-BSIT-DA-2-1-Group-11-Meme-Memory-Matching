@@ -68,3 +68,50 @@ p {
     text-shadow: 1px 1px 2px black;
     margin-top: 60px;
 }
+
+/* difficultymenu css */
+
+.difficulty-buttons {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.difficulty-h1 {
+    font-family: 'honk', cursive;
+    font-size: 130px;    
+    color: #be0f0f;
+    -webkit-text-stroke: 3px rgb(143, 12, 12);
+    margin-bottom: 20px;
+}
+
+.diff-btn {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 50px;
+    color: rgb(0, 0, 0);
+    -webkit-text-stroke: 1px rgb(102, 50, 38); 
+    padding: 10px 30px;
+    background-color: #ffe659;
+    border: 3px solid rgb(0, 0, 0);
+    border-radius: 10px;
+    cursor: pointer;
+    
+}
+.back-btn {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: rgb(0, 0, 0);
+    -webkit-text-stroke: 0.5px rgb(102, 50, 38);
+    padding: 6px 18px;
+    background-color: #ffe659;
+    border: 3px solid rgb(0, 0, 0);
+    border-radius: 8px;
+    cursor: pointer;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+
