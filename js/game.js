@@ -24,14 +24,14 @@ if (matchedElement) {
     matchedElement.textContent = `Matches: ${matched}`;
 }
 const allImages = [
-    'img1.jpg',
-    'img2.jpg',
-    'img3.jpg',
-    'img4.jpg',
-    'img5.jpg',
-    'img6.jpg',
-    'img7.jpg',
-    'img8.jpg'
+    'assets/img/img1.jpg',
+    'assets/img/img2.jpg',
+    'assets/img/img3.jpg',
+    'assets/img/img4.jpg',
+    'assets/img/img5.jpg',
+    'assets/img/img6.jpg',
+    'assets/img/img7.jpg',
+    'assets/img/img8.jpg'
 ];
 
 if (grid) {

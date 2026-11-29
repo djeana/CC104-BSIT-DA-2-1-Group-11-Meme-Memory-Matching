@@ -1,5 +1,3 @@
-@import url('https://googleapis.com');
-
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,7 +5,7 @@
 }
 
 body {
-    background: linear-gradient(rgba(170, 170, 170, 0.24), rgba(0, 0, 0, 0.151)), url("tt.jpg");
+    background: linear-gradient(rgba(170, 170, 170, 0.24), rgba(0, 0, 0, 0.151)), url("../assets/img/tt.jpg");
     background-size: 100% 100%;
     background-repeat: no-repeat;
     background-position: center;
@@ -88,7 +86,7 @@ p {
     top: 65%;
     left: 50%;
     transform: translate(-50%, -50%);
-    gap: 40px;
+    gap: 30px;
 }
 
 .diff-btn {
@@ -125,7 +123,7 @@ p {
 /*difficult bg*/
  
 body.difficulty-bg {
-    background-image: url("diffbg.jpg");
+    background-image: url("../assets/img/diffbg.jpg");
     margin: 0;
     min-height: 100vh;
     display: flex;
@@ -148,12 +146,13 @@ body.easy-bg::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url("easy-bg.jpg");
+    background-image: url("../assets/img/easy-bg.jpg");
     background-size: 500px;
     background-repeat: no-repeat;
     background-position: bottom right;
     opacity: 0.8;
     z-index: -1;
+    position: absolute;
 }
 
 body.medium-bg::before {
@@ -163,12 +162,13 @@ body.medium-bg::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url("medium-bg.jpg");
+    background-image: url("../assets/img/medium-bg.jpg");
     background-size: 500px;
     background-repeat: no-repeat;
     background-position: bottom right;
     opacity: 0.8;
     z-index: -1;
+    position: absolute;
 }
 
 body.hard-bg::before {
@@ -178,12 +178,13 @@ body.hard-bg::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url("hard-bg.jpg");
+    background-image: url("../assets/img/hard-bg.jpg");
     background-size: 500px;
     background-repeat: no-repeat;
     background-position: bottom right;
     opacity: 0.8;
     z-index: -1;
+    position: absolute;
 }
 
 /*card and button*/
@@ -237,7 +238,7 @@ body.hard-bg .grid {
 }
 
 .card-front {
-    background-image: url("rainbow.jpg");
+    background-image: url("../assets/img/rainbow.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -279,22 +280,7 @@ body.hard-bg .grid {
  
 /* Winner and Loser Award CSS */
 
-#loseraward {
-    display: none;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-     width: auto;
-    height: 65vh;
-    z-index: 1000;
-    border: 5px solid rgb(0, 0, 0);
-    font-size: larger;
-    font-weight: bold;
-    font-family: 'Fredoka', sans-serif;
-}
-
-#winneraward {
+#loseraward, #winneraward {
     display: none;
     position: fixed;
     top: 50%;
