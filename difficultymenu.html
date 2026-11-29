@@ -3,9 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <title>Difficulty Menu</title>
+    <link rel="preload" href="style.css" as="style">
+    <link rel="preload" href="diffbg.jpg" as="image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Honk:MORF@15&display=block" rel="stylesheet">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Fredoka:wght@700&family=Honk:MORF@15&display=block" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="difficulty-bg">
@@ -19,6 +25,13 @@
         <button class="diff-btn" onclick="window.location.href='game.html?mode=medium'">Medium</button>
         <button class="diff-btn" onclick="window.location.href='game.html?mode=hard'">Hard</button>
     </div>
+
+    <div class="counter">
+    <div id="Wins" class="counter-box"></div>
+    <div id="Losses" class="counter-box"></div>
+    </div>
+
+    <script src="match.js"></script>
 
 </body>
 </html>

@@ -1,5 +1,16 @@
 const grid = document.getElementById('grid');
+const winsElement = document.getElementById('Wins');
+const lossesElement = document.getElementById('Losses');
 
+let wins = Number(localStorage.getItem('wins')) || 0;
+if (winsElement) {
+    winsElement.textContent = `👑Wins: ${wins}`;
+}
+
+let losses = Number(localStorage.getItem('losses')) || 0;
+if (lossesElement) {
+    lossesElement.textContent = `🤡Losses: ${losses}`;
+}
 const allImages = [
     'img1.jpg',
     'img2.jpg',
@@ -11,6 +22,7 @@ const allImages = [
     'img8.jpg'
 ];
 
+if (grid) {
 const urlParams = new URLSearchParams(window.location.search);
 const difficulty = urlParams.get('mode') || 'easy';
 
@@ -86,13 +98,17 @@ function checkForMatch() {
 
         if (document.querySelectorAll('.matched').length === cards.length) {
             clearInterval(timer);
+
+            wins++;
+            localStorage.setItem('wins', wins);
+
             setTimeout(() => {
                 document.getElementById('winnerawardtxt').style.display = 'block';
                 const vid = document.getElementById('winneraward');
                 vid.style.display = 'block';
                 vid.play();
                 vid.onended = () => { window.location.href = 'difficultymenu.html'; };
-                }, 300);
+                }, 250);
         }
     } else {
         lockBoard = true;
@@ -109,11 +125,11 @@ let timer;
 let timerleft;
 
     if (difficulty === 'easy') {
-        timerleft = 50;
+        timerleft = 60;
     } else if (difficulty === 'medium') {
         timerleft = 40;
     } else {
-        timerleft = 30;
+        timerleft = 20;
     };
 
     document.getElementById('timer').textContent = `Time: ${timerleft}s`;
@@ -128,16 +144,20 @@ function startTimer() {
 
         if (timerleft <= 0) {
         clearInterval(timer);
+
+        losses++;
+        localStorage.setItem('losses', losses);
+
         setTimeout(() => {
             const vid = document.getElementById('loseraward');
             document.getElementById('loserawardtxt').style.display = 'block';
             vid.style.display = 'block';
             vid.play();
             vid.onended = () => { window.location.href = 'difficultymenu.html'; };
-            }, 400);
+            }, 200);
     }
     }, 1000);
 }
 
 createBoard();
-
+}

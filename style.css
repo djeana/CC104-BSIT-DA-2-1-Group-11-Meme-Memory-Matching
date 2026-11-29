@@ -46,7 +46,7 @@ button {
 
 button img {
     display: block;
-    width: clamp(120px, 16vh, 160px);
+    width: clamp(150px, 20vh, 200px);
     height: auto;
     object-fit: cover;
     cursor: pointer;
@@ -71,16 +71,24 @@ p {
 
 /* difficultymenu css */
 
+.difficulty-h1 {
+    font-family: 'Honk', sans-serif;
+    font-size: 130px;
+    line-height: 5;
+    position: absolute;
+    top: 28%;
+}
+
 .difficulty-buttons {
     display: flex;
     gap: 30px;
     margin-top: 20px;
-}
-
-.difficulty-h1 {
-    font-family: 'Honk', sans-serif;
-    font-size: 130px;   
-    margin-bottom: 20px;
+    min-height: 80px;
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    gap: 40px;
 }
 
 .diff-btn {
@@ -124,6 +132,7 @@ body.difficulty-bg {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    
 }
 
 body.game-bg {
@@ -183,8 +192,19 @@ body.hard-bg::before {
     display: grid;
     gap: 25px;
     justify-content: center;
-    margin: 20px auto;
+    margin: 90px auto 20px auto;
     perspective: 1000px;
+}
+body.easy-bg .grid {
+    transform: scale(1.5);
+
+}
+body.medium-bg .grid {
+    transform: scale(1.17);
+}
+
+body.hard-bg .grid {
+    transform: scale(0.87);
 }
 
 .card {
@@ -265,7 +285,8 @@ body.hard-bg::before {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 560px;
+     width: auto;
+    height: 65vh;
     z-index: 1000;
     border: 5px solid rgb(0, 0, 0);
     font-size: larger;
@@ -279,7 +300,8 @@ body.hard-bg::before {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 750px;
+    width: auto;
+    height: 65vh;
     z-index: 1000;
     border: 5px solid rgb(0, 0, 0);
     font-size: larger;
@@ -297,8 +319,8 @@ body.hard-bg::before {
     transform: translate(-50%, -50%);
     top: 90%;
     left: 50%;     
-    color: rgb(255, 255, 255);
-    -webkit-text-stroke: 1px rgb(89, 0, 0);
+    color: rgb(0, 0, 0);
+    -webkit-text-stroke: 1px rgb(250, 0, 0);
     user-select: none;
 }
 
@@ -312,7 +334,33 @@ body.hard-bg::before {
     transform: translate(-50%, -50%);
     top: 90%;
     left: 50%;     
-    color: rgb(255, 255, 255);
+    color: rgb(0, 0, 0);
     -webkit-text-stroke: 1px #FFD700;
     user-select: none;
 }
+
+/* Wins n losses counter*/
+
+.counter-box {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: rgb(0, 0, 0);
+    padding: 6px 18px;
+    background-color: #ffe659;
+    border: 3px solid rgb(0, 0, 0);
+    border-radius: 8px;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.counter {
+    position: absolute;
+    justify-content: center;
+    align-items: center;
+    top: 30px;
+    display: flex;
+    gap: 12px;
+    
+}
+

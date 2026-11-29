@@ -4,9 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <title>Meme Matching Cards Game</title>
+  
+    <link rel="preload" href="style.css" as="style">
+    <link rel="preload" href="tt.jpg" as="image">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Honk:MORF@15&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Honk:MORF@15&display=block" rel="stylesheet">
     
     <link rel="stylesheet" href="style.css">
  
@@ -20,7 +24,12 @@
     <img src="pp.jpg" alt="Play Button" class="play-img-button">
   </button>
 
-  <p>This is a meme matching cards <br> game made by 4 DA 2-1 cuties :P
-  </p>
+  <p>This is a meme matching cards <br> game made by 4 DA 2-1 cuties :P</p>
+
+   <script>
+        localStorage.removeItem('wins');
+        localStorage.removeItem('losses');
+    </script>
+
 </body>
 </html>
