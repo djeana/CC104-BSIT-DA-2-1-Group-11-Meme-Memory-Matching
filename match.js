@@ -1,6 +1,8 @@
 const grid = document.getElementById('grid');
 const winsElement = document.getElementById('Wins');
 const lossesElement = document.getElementById('Losses');
+const attemptElement = document.getElementById('attempt');
+const matchedElement = document.getElementById('matched');
 
 let wins = Number(localStorage.getItem('wins')) || 0;
 if (winsElement) {
@@ -10,6 +12,16 @@ if (winsElement) {
 let losses = Number(localStorage.getItem('losses')) || 0;
 if (lossesElement) {
     lossesElement.textContent = `🤡Losses: ${losses}`;
+}
+
+let attempts = Number(localStorage.getItem('attempts')) || 0;
+if (attemptElement) {
+    attemptElement.textContent = `Attempts: ${attempts}`;
+}
+
+let matched = Number(localStorage.getItem('matched')) || 0;
+if (matchedElement) {
+    matchedElement.textContent = `Matches: ${matched}`;
 }
 const allImages = [
     'img1.jpg',
@@ -76,7 +88,7 @@ function flipCard() {
     if (lockBoard || this === flippedCards[0] || this.classList.contains('matched')) {
         return;
     }
-
+    
     if (!timer) startTimer();
 
     this.classList.add('flipped');
@@ -88,6 +100,11 @@ function flipCard() {
 }
 
 function checkForMatch() {
+    attempts++;
+    localStorage.setItem('attempts', attempts);
+        if (attemptElement) {
+        attemptElement.textContent = `Attempts: ${attempts}`;
+        }
     const [card1, card2] = flippedCards;
     const isMatch = card1.dataset.image === card2.dataset.image;
 
@@ -95,6 +112,12 @@ function checkForMatch() {
         card1.classList.add('matched');
         card2.classList.add('matched');
         flippedCards = [];
+
+        matched++;
+        localStorage.setItem('matched', matched);
+        if (matchedElement) {
+            matchedElement.textContent = `Matches: ${matched}`;
+        }
 
         if (document.querySelectorAll('.matched').length === cards.length) {
             clearInterval(timer);
@@ -159,5 +182,12 @@ function startTimer() {
     }, 1000);
 }
 
+function resetGame() {
+    localStorage.setItem('attempts', 0);
+    localStorage.setItem('matched', 0);
+    location.reload();
+}
+
 createBoard();
+
 }
